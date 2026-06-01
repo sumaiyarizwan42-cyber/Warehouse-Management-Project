@@ -104,12 +104,16 @@ private:
     }
 
     // Stack: Push action for undo
-    void pushAction(int pid, int oldQ, int newQ, string type) {
-        if (stackTop >= 9) return;
-        stackTop++;
-        actionStack[stackTop] = {pid, oldQ, newQ, type};
-    }
+void pushAction(int pid, int oldQ, int newQ, string type) {
+    if (stackTop == 9)
+        return;
 
+    ++stackTop;
+    actionStack[stackTop].productID = pid;
+    actionStack[stackTop].oldStock = oldQ;
+    actionStack[stackTop].newStock = newQ;
+    actionStack[stackTop].type = type;
+}
     // Stack: Undo last action
     void undoAction() {
         if (stackTop < 0) {
