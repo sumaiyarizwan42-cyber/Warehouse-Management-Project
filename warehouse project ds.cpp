@@ -34,7 +34,8 @@ struct Order {
 };
 
 // 3. Stack for Undo (max 10 actions)
-struct Action {
+class Action {
+public:
     int productID;
     int oldStock;
     int newStock;
@@ -113,7 +114,8 @@ void pushAction(int pid, int oldQ, int newQ, string type) {
     actionStack[stackTop].oldStock = oldQ;
     actionStack[stackTop].newStock = newQ;
     actionStack[stackTop].type = type;
-}
+}
+
     // Stack: Undo last action
     void undoAction() {
         if (stackTop < 0) {
